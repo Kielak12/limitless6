@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel — Logowanie</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Limitless <span>Web</span></a>
+      <nav class="nav" id="site-nav">
+        <a href="/">Strona główna</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Pokaż/ukryj menu" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="card card--narrow">
+        <h1>Zaloguj się</h1>
+        <p class="muted">Dostęp tylko dla zespołu. Użyj loginu i hasła: <code>123</code>.</p>
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label for="login-username">Login</label>
+            <input id="login-username" name="username" required placeholder="123" />
+          </div>
+          <div class="field">
+            <label for="login-password">Hasło</label>
+            <input id="login-password" name="password" type="password" required placeholder="123" />
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Zaloguj</button>
+            <span id="login-status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    // Minimalny burger jak na stronie głównej
+    const burger = document.getElementById('burger');
+    if (burger) {
+      burger.addEventListener('click', () => {
+        const nav = document.getElementById('site-nav');
+        const expanded = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('nav--open');
+      });
+    }
+
+    const form = document.getElementById('login-form');
+    const status = document.getElementById('login-status');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Logowanie…';
+      try {
+        const body = {
+          username: document.getElementById('login-username').value.trim(),
+          password: document.getElementById('login-password').value.trim(),
+        };
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || 'Błąd logowania');
+        status.textContent = 'Sukces. Przekierowanie…';
+        window.location.href = '/admin/';
+      } catch (err) {
+        status.textContent = err.message || 'Błąd logowania';
+      }
+    });
+  </script>
+</body>
+</html>

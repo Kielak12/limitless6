@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Limitless Web — Wyceń swój projekt</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Header (zachowaj strukturę klas – proste, neutralne nazwy) -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Limitless <span>Web</span></a>
+      <nav class="nav" id="site-nav" aria-label="Główna nawigacja">
+        <a href="#oferta">Oferta</a>
+        <a href="#proces">Proces</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Pokaż/ukryj menu" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Nowoczesne strony i automatyzacje</h1>
+        <p>Wyślij brief — wrócimy z wyceną i terminem.</p>
+        <a href="#wycena" class="btn">Wyceń projekt</a>
+      </div>
+    </section>
+
+    <section id="oferta" class="section">
+      <div class="container">
+        <h2>Co robimy?</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Strony WWW</h3>
+            <p>Landing pages, strony firmowe, sklepy, blogi — szybko i lekko.</p>
+          </div>
+          <div class="card">
+            <h3>Automatyzacje</h3>
+            <p>n8n, integracje API, CRM, przepływy leadów i obiegu dokumentów.</p>
+          </div>
+          <div class="card">
+            <h3>SEO & Performance</h3>
+            <p>Core Web Vitals, techniczne SEO, schema, optymalizacja konwersji (CRO).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARZ WYCENY PROJEKTU  -->
+    <section id="wycena" class="section section--alt">
+      <div class="container">
+        <h2>Wyceń projekt</h2>
+        <p class="muted">Wypełnij formularz — skontaktujemy się z wyceną i terminem (zwykle w 24h).</p>
+
+        <form id="quote-form" class="form" autocomplete="on" novalidate>
+          <div class="grid grid--2">
+            <div class="field">
+              <label for="q-name">Imię i nazwisko *</label>
+              <input id="q-name" name="name" type="text" required placeholder="Jan Kowalski" />
+              <small class="error" data-err-for="name"></small>
+            </div>
+            <div class="field">
+              <label for="q-email">E‑mail *</label>
+              <input id="q-email" name="email" type="email" required placeholder="jan@firma.pl" />
+              <small class="error" data-err-for="email"></small>
+            </div>
+            <div class="field">
+              <label for="q-phone">Telefon</label>
+              <input id="q-phone" name="phone" type="tel" placeholder="+48 500 000 000" />
+            </div>
+            <div class="field">
+              <label for="q-type">Rodzaj projektu</label>
+              <select id="q-type" name="project_type">
+                <option value="">— Wybierz —</option>
+                <option>Landing page</option>
+                <option>Strona firmowa</option>
+                <option>Sklep</option>
+                <option>Automatyzacja / integracja</option>
+                <option>Inne</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-budget">Budżet</label>
+              <select id="q-budget" name="budget">
+                <option value="">— Wybierz —</option>
+                <option>&lt; 2 000 zł</option>
+                <option>2 000–5 000 zł</option>
+                <option>5 000–10 000 zł</option>
+                <option>&gt; 10 000 zł</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-message">Opis projektu</label>
+            <textarea id="q-message" name="message" rows="6" placeholder="Krótko opisz, co mamy zbudować."></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn">Wyślij zapytanie</button>
+            <span id="quote-status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="proces" class="section">
+      <div class="container">
+        <h2>Jak pracujemy?</h2>
+        <ol class="steps">
+          <li>Brief i rozmowa (30–45 min)</li>
+          <li>Propozycja i zakres</li>
+          <li>Realizacja iteracyjna</li>
+          <li>Publikacja + wsparcie</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section section--alt">
+      <div class="container">
+        <h2>Kontakt</h2>
+        <p class="muted">contact@limitlessweb.pl • +48 500 000 000</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Limitless Web. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script src="/main.js" type="module"></script>
+</body>
+</html>

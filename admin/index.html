@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel administracyjny — Zapytania</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="/" class="logo">Limitless <span>Web</span></a>
+      <nav class="nav" id="site-nav">
+        <a href="/">Strona główna</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Pokaż/ukryj menu" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1>Zapytania z formularza</h1>
+      <p class="muted">Wszystkie rekordy są zapisywane w bazie D1. Możesz filtrować, zmieniać status, usuwać i eksportować CSV.</p>
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Szukaj (imię, e-mail, opis…)" />
+        <select id="filter-status" class="input">
+          <option value="">Status: wszystkie</option>
+          <option value="new">Nowe</option>
+          <option value="in_review">W trakcie</option>
+          <option value="done">Zamknięte</option>
+          <option value="archived">Zarchiwizowane</option>
+        </select>
+        <button id="export-csv" class="btn btn--ghost">Eksport CSV</button>
+        <a href="/api/logout" class="btn btn--ghost">Wyloguj</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="quotes-table" aria-describedby="table-help">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data</th>
+              <th>Imię</th>
+              <th>E‑mail</th>
+              <th>Telefon</th>
+              <th>Projekt</th>
+              <th>Budżet</th>
+              <th>Opis</th>
+              <th>Status</th>
+              <th>Akcje</th>
+            </tr>
+          </thead>
+          <tbody id="quotes-body"></tbody>
+        </table>
+        <p id="table-help" class="muted">Kliknij status, aby zmienić; kosz — aby usunąć.</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
